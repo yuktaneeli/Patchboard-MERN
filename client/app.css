@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{background:#f3f6fa;color:#172b42;font:16px system-ui;margin:0}
+main{width:min(920px,92%);margin:auto}
+header,article,nav{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;padding:25px 0;border-bottom:1px solid #dae2ea;color:#086957;font-size:22px}
+small{font-size:10px;letter-spacing:2px}
+h1{margin:54px 0 0;font-size:40px;letter-spacing:-1.5px}
+p{color:#596c81;margin:5px 0}
+form,section{background:white;border:1px solid #dae2ea;border-radius:15px}
+form{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:12px;align-items:end;margin:30px 0;padding:22px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font:bold 14px system-ui;margin-bottom:0}
+.error{color:#c00;font-size:.85rem;margin-top:4px;display:block}
+.counter{color:#596c81;font-size:.75rem;margin-top:2px;text-align:left;background:none;display:block}
+input,select,button{border:1px solid #ccd6df;border-radius:8px;background:white;color:inherit;padding:11px;height:44px}
+input,select{display:block;width:100%;margin-top:7px;font:15px system-ui}
+button{cursor:pointer;color:#096957}
+form button,button[aria-pressed=true]{background:#096957;color:white;border-color:transparent}
+button:hover{box-shadow:0 0 0 2px #80caba}
+button:disabled{opacity:.55}
+nav{gap:6px;margin-bottom:15px;flex-wrap:wrap}
+nav button{background:none;border:none}
+article,footer{padding:22px}
+article+article{border-top:1px solid #edf0f5}
+article div{flex:1;overflow-wrap:anywhere}
+article p{font-size:14px;margin-bottom:0}
+span{text-align:center;width:83px;border-radius:20px;padding:6px;font:bold 12px system-ui;background:#def2ff;color:#205887}
+.High,[role=alert]{background:#ffe6e3;color:#a22e24}
+.Medium{background:#fff1cf;color:#885502}
+footer{text-align:center;color:#596c81}
+.search {margin: 12px 0;}
+.search label {font-weight: bold;}
+.search input {width: 100%; padding: 11px; border-radius: 8px;}
+.clear button {background: none; border: none; color: #096957; cursor: pointer; font-size: 14px; padding: 4px 8px;}
+.nav button {margin-right: 4px;}
+@media(max-width:720px){form{grid-template-columns:1fr}article{gap:8px;padding:12px}span{width:auto}nav button{font-size:12px;padding:6px}small{letter-spacing:0}}
