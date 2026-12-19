@@ -2,7 +2,9 @@
 
 When I switch between a laptop and lab VMs, a reminder like “update browser” leaves out an important detail. Which machine still needs the update? Patchboard pairs each security fix with a device and a priority so I can check what is still open, mark work resolved and reopen it if verification fails.
 
-![Patchboard showing four open fixes, two high-priority fixes and one resolved fix](patchboard.webp)
+![Patchboard showing four open fixes, two high-priority fixes and one resolved fix](docs/dashboard.png)
+
+[View the illustrated assessment report](Patchboard.pdf)
 
 ## Try it locally
 
@@ -16,6 +18,8 @@ npm start
 In Windows PowerShell, use `npm.cmd ci` and `npm.cmd start` if script execution is restricted. Open http://127.0.0.1:3000. The start script builds the React client with esbuild and starts Express. Restart it after changing the source.
 
 The local default is `mongodb://127.0.0.1:27017`. An absent .env file is expected with this setup. For another MongoDB server, set MONGODB_URI in a local .env file. Keep credentials out of Git.
+
+![Local server startup](docs/build.png)
 
 ## Walkthrough
 
@@ -44,6 +48,8 @@ The existing integration test passed. It covers creating and retrieving issues, 
 
 For manual checks, follow the walkthrough and also try a spaces-only submission, an empty form and a search with no matches. Check that invalid submissions leave the record count unchanged and that a valid submission resets both counters.
 
+![Passing integration test](docs/test.png)
+
 ## Development with Code0
 
 I started with a ChatGPT Codex-assisted MERN project and used the Code0 VS Code extension for three changes.
@@ -53,6 +59,51 @@ I started with a ChatGPT Codex-assisted MERN project and used the Code0 VS Code 
 | Search | Code0 proposed MongoDB queries for each search. | I reviewed the existing full-list load and asked Code0 to filter those records in React. I checked the title and device comparisons in the code and saw the search field in the rebuilt app. | Search uses case-insensitive matching without a request per keystroke. |
 | Form validation | Code0 added field errors and character counters. | I tried submitting an empty form and saw both required-field messages. I also corrected the missing API error state described above. | The page loads and shows separate feedback for Fix and Device. |
 | Form layout | Code0 grouped the counters and errors with their inputs. | I compared the browser layout before and after. Priority and Add fix still sat too low, so I adjusted the grid alignment and counter styling manually. | The desktop form now fits on one row with counters below their inputs. |
+
+### Screenshots from development
+
+**Search.** Code0 proposed adding React state for the query.
+
+![Search state](docs/search.png)
+
+**Debugging.** The console identified the missing variable.
+
+![React error](docs/console.png)
+
+**Validation.** This earlier layout shows both required-field errors. The dashboard at the top shows the revised alignment.
+
+![Inline feedback](docs/validation.png)
+
+**Layout and build.** Code0 reported its CSS changes and checks.
+
+![Code0 summary](docs/code0.png)
+
+<details>
+<summary>Local build and Git history</summary>
+
+Initial startup
+
+![First startup](docs/startup.png)
+
+Files staged for the first commit
+
+![Staged files](docs/staged.png)
+
+First local commit
+
+![Initial commit](docs/initial.png)
+
+Documentation and CSS update
+
+![Update](docs/update.png)
+
+Push to GitHub
+
+![Remote branch](docs/push.png)
+
+![GitHub commit](docs/repo.png)
+
+</details>
 
 ## Limits
 
